@@ -216,16 +216,15 @@ export function LiveConnections() {
             <div>
               <p className="text-sm font-bold text-foreground">Spotify</p>
               <p className="font-mono text-[11px] text-muted">
-                {spotify.configured
+                {spotify.configured && spotify.title
                   ? spotify.isPlaying
                     ? "Now playing"
                     : "Recently played"
-                  : "Coding soundtrack"}
+                  : "Offline"}
               </p>
             </div>
           </div>
 
-          {/* 3-bar equalizer */}
           <div
             aria-hidden="true"
             className="flex h-6 items-end gap-1 rounded-full border border-border bg-raised px-2.5 py-1.5"
@@ -288,19 +287,18 @@ export function LiveConnections() {
             />
           </a>
         ) : (
-          <div className="mt-5 rounded-[14px] border border-border bg-raised p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-foreground">
-                Spotify live sync ready
+          <div className="mt-5 flex items-center gap-3.5 rounded-[14px] border border-border bg-raised p-3">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] border border-border bg-surface text-muted">
+              <Disc3 className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-foreground">
+                Nothing played so far
               </p>
-              <span className="rounded-[6px] border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-muted">
-                ENV
-              </span>
+              <p className="truncate font-mono text-xs text-muted">
+                Not currently listening
+              </p>
             </div>
-            <p className="mt-1 font-mono text-[11px] leading-relaxed text-muted">
-              Add SPOTIFY_CLIENT_ID, SECRET &amp; REFRESH_TOKEN in .env.local to
-              stream live Now Playing.
-            </p>
           </div>
         )}
       </div>
