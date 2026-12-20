@@ -1,67 +1,52 @@
-import "./globals.css";
 import type { Metadata } from "next";
-import { ThemeProvider } from "./ThemeProvider";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import RippleEffect from "@/components/sections/RippleEffect";
-import { GoogleTagManager } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
+import type { ReactNode } from "react";
+import { BackgroundCanvas } from "@/components/BackgroundCanvas";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { contactData, siteConfig } from "@/data/portfolio";
+import "./globals.css";
 
-import LoadingWrapper from "@/components/common/LoadingWrapper";
-import BackgroundUILayer from "@/components/ui/backgrounduilayer";
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gkrcoder.me"),
-  title: "Gaurav Kesh Roushan",
-  description:
-    "Portfolio of Gaurav Kesh Roushan – full-stack software developer skilled in React, Next.js, Django, Node.js, TypeScript. Explore projects, skills, experience, and tech blogs.",
-  keywords: [
-    "full-stack developer portfolio",
-    "Gaurav Kesh Roushan",
-    "React developer",
-    "Next.js portfolio",
-    "TypeScript developer",
-    "Node.js developer",
-    "Django developer",
-    "Java developer",
-    "MERN stack",
-    "web developer in India",
-    "Software developer in India",
-    "software engineer portfolio",
-    "developer personal website",
-    "frontend backend engineer",
-    "JavaScript engineer",
-    "tech blog",
-    "developer resume site",
-    "engineer profile",
-    "modern web development",
-    "Gaurav portfolio",
-  ],
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://gkrcoder.me",
-    title: "Gaurav Kesh Roushan | Full-Stack Developer Portfolio",
-    description:
-      "Explore my full-stack developer profile, technical stack, project showcases, and career highlights.",
-    siteName: "Gaurav Kesh Roushan",
-    images: [
-      {
-        url: "/images/mine/gkrcoder.webp",
-      },
-    ],
+    url: siteConfig.url,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gaurav Kesh Roushan | Full-Stack Developer Portfolio",
-    description:
-      "Explore my full-stack developer profile, technical stack, project showcases, and career highlights.",
-    images: ["/images/mine/gkrcoder.webp"],
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   verification: {
     google: "VZ6TvnDQ6gSfi_qYHyXMMPg3f5lh8K2x7mbmgotpNTc",
@@ -70,53 +55,37 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{
+  children: ReactNode;
+}>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    jobTitle: siteConfig.role,
+    sameAs: contactData.socials.map((s) => s.url),
+  };
+
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/favicon.ico" />
+    <html
+      lang="en"
+      className={`${interTight.variable} ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-transparent text-foreground antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Gaurav Kesh Roushan",
-              url: "https://gkrcoder.me",
-              jobTitle: "Full-Stack Developer",
-              sameAs: [
-                "https://github.com/gauravkesh",
-                "https://www.linkedin.com/in/gkrcoder",
-                "https://gkrcoder.me",
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-      </head>
-      
-      <GoogleTagManager gtmId="GTM-MKJKLDVR" />
-      <GoogleAnalytics gaId="G-G7S9DFLMPY" />
-      <body
-        className="min-h-screen bg-background text-foreground"
-      >
-        <Analytics />
-        <SpeedInsights />
         <ThemeProvider>
-
-          <div className="flex min-h-screen flex-col">
-            <Header />
-
-            <main className="flex-1">
-              <RippleEffect />
-              
-              {children}
-            </main>
-
+          <BackgroundCanvas />
+          <ScrollProgress />
+          <div className="relative z-10 flex min-h-screen flex-col">
+            <Navbar />
+            <main className="flex-1">{children}</main>
             <Footer />
           </div>
-
         </ThemeProvider>
       </body>
     </html>

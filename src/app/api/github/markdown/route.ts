@@ -15,35 +15,45 @@ export async function POST(req: Request) {
   }
 
   if (!body?.text || typeof body.text !== "string") {
-    return NextResponse.json({ error: "Missing markdown text" }, { status: 400 });
-  }
-
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) {
-    return NextResponse.json({ error: "Missing GitHub token" }, { status: 500 });
-  }
-
-  const ghRes = await fetch("https://api.github.com/markdown", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-    },
-    body: JSON.stringify({ text: body.text, mode: body.mode ?? "gfm" }),
-  });
-
-  if (!ghRes.ok) {
-    const details = await ghRes.text();
     return NextResponse.json(
-      { error: `GitHub API error: ${ghRes.status}`, details },
-      { status: ghRes.status }
+      { error: "Missing markdown text" },
+      { status: 400 }
     );
   }
 
-  const html = await ghRes.text();
-  return new NextResponse(html, {
-    status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
-  });
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/vnd.github+json",
+    "User-Agent": "gkrcoder-portfolio",
+  };
+
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+
+  try {
+    const ghRes = await fetch("https://api.github.com/markdown", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ text: body.text, mode: body.mode ?? "gfm" }),
+    });
+
+    if (!ghRes.ok) {
+      return NextResponse.json(
+        { error: `GitHub API error: ${ghRes.status}` },
+        { status: ghRes.status }
+      );
+    }
+
+    const html = await ghRes.text();
+    return new NextResponse(html, {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to reach GitHub Markdown API" },
+      { status: 502 }
+    );
+  }
 }
