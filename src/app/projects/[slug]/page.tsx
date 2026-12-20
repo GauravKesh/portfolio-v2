@@ -1,48 +1,38 @@
-import { notFound } from 'next/navigation'
-import type { Metadata } from 'next'
-
-import { projectsData } from '@/data/projects'
-import ProjectDetails from '@/pages/projects/ProjectDetails'
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProjectDetailView } from "@/components/ProjectDetailView";
+import { projectsData, siteConfig } from "@/data/portfolio";
 
 interface ProjectPageProps {
-  params: Promise<{ slug: string }>
-}
-// export function generateStaticParams() {
-//   return projectsData.map((project) => ({
-//     slug: project.slug,
-//   }))
-// }
-
-export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = await params
-  const project = projectsData.find((p) => p.slug === slug)
-
-  if (!project) {
-    notFound()
-  }
-  return <ProjectDetails slug={slug} />
+  params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata(
-  { params }: ProjectPageProps
-): Promise<Metadata> {
-  const { slug } = await params
-  const project = projectsData.find((p) => p.slug === slug)
+export function generateStaticParams() {
+  return projectsData.map((project) => ({
+    slug: project.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projectsData.find((p) => p.slug === slug);
 
   if (!project) {
     return {
-      title: "Project Not Found | Gaurav Kesh Roushan",
+      title: `Project Not Found | ${siteConfig.name}`,
       description: "The requested project could not be found.",
       robots: {
         index: false,
         follow: false,
       },
-    }
+    };
   }
 
-  const title = `${project.title} | Gaurav Kesh Roushan`
-  const description = project.description
-  const image = project.image || "/images/mine/gkrcoder.webp"
+  const title = `${project.title} | ${siteConfig.name}`;
+  const description = project.description;
+  const image = project.image || siteConfig.avatar;
 
   return {
     title,
@@ -50,8 +40,9 @@ export async function generateMetadata(
     keywords: [
       project.title,
       ...project.tags,
+      project.category,
+      "Gaurav Kesh Roushan",
       "project portfolio",
-      "full-stack development",
     ],
     alternates: {
       canonical: `/projects/${slug}`,
@@ -59,15 +50,11 @@ export async function generateMetadata(
     openGraph: {
       type: "article",
       locale: "en_US",
-      url: `https://gkrcoder.me/projects/${slug}`,
+      url: `${siteConfig.url}/projects/${slug}`,
       title,
       description,
-      siteName: "Gaurav Kesh Roushan",
-      images: [
-        {
-          url: image,
-        },
-      ],
+      siteName: siteConfig.name,
+      images: [{ url: image }],
     },
     twitter: {
       card: "summary_large_image",
@@ -75,11 +62,47 @@ export async function generateMetadata(
       description,
       images: [image],
     },
-  }
+  };
 }
 
-export function generateStaticParams() {
-  return projectsData.map((project) => ({
-    slug: project.slug,
-  }))
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = projectsData.find((p) => p.slug === slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const sameCategory = projectsData.filter(
+    (p) => p.slug !== slug && p.category === project.category
+  );
+  const others = projectsData.filter(
+    (p) => p.slug !== slug && p.category !== project.category
+  );
+  const relatedProjects = [...sameCategory, ...others].slice(0, 2);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.title,
+    description: project.description,
+    url: `${siteConfig.url}/projects/${project.slug}`,
+    ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+    programmingLanguage: project.tags,
+    author: {
+      "@type": "Person",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProjectDetailView project={project} relatedProjects={relatedProjects} />
+    </>
+  );
 }

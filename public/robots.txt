@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://gkrcoder.me
-
-# Sitemaps
-Sitemap: https://gkrcoder.me/sitemap.xml
