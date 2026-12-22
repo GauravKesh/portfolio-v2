@@ -2,30 +2,64 @@ import type { ExperienceItem } from "./types";
 
 export const experienceData: ExperienceItem[] = [
   {
+    title: "Freelance Full Stack Developer",
+    company: "Trakto",
+    logo: "/images/companies/trakto.webp",
+    logoTheme: "neutral",
+    location: "Remote · Freelance",
+    period: "October 2026",
+    description: [
+      "Architected and built an end-to-end CRM onto the existing ERP system, engineered for reliability and tested at 10k+ users.",
+      "Designed the backend, lead and customer ingestion pipelines, and the complete deal pipeline from lead acquisition to full customer conversion.",
+      "Implemented fast, sub-few-second report generation, advanced reporting, bulk team assignment, and a target assignment system.",
+      "Developed and integrated frontend CRM modules alongside end-to-end feature testing.",
+      "Collaborated directly with the founder on ideation and brainstorming, earning strong positive feedback and appreciation for the delivered work.",
+    ],
+    skills: [
+      "Backend Design",
+      "ERP Integration",
+      "CRM",
+      "Lead & Customer Ingestion",
+      "Deal Pipeline",
+      "Report Generation",
+      "Team Management",
+      "Target Assignment",
+      "Frontend Integration",
+    ],
+  },
+  {
     title: "Full Stack Developer Intern",
     company: "Deloitte",
+    logo: "/images/companies/deloitte.webp",
+    logoTheme: "dark",
     location: "Bengaluru, Karnataka, India",
     period: "June 2026 - August 2026",
     description: [
-      "Contributed to Deloitte's internal enterprise platform, developing scalable features using microservices and micro-frontend architectures.",
-      "Built and integrated frontend modules with backend microservices, focusing on modularity, scalability, and seamless application workflows.",
-      "Worked with AWS and modern development practices to support application development, testing, debugging, and deployment.",
+      "Contributed as a Full Stack Developer to Infineti, Deloitte's enterprise Procure-to-Pay (P2P) platform built on microservices and micro-frontend architectures.",
+      "Developed and integrated frontend modules and RESTful APIs across application services using React.js, Node.js, Express.js, and CSS.",
+      "Collaborated with teammates to design an invoice ingestion tracking service monitoring incoming invoices (including Wirefield feeds).",
+      "Partnered cross-functionally with Product Management, Design, QA, and engineering teams to deliver, test, and debug production features.",
+      "Worked with AWS across the full deployment lifecycle from local development through dev, QA, UAT, and production.",
     ],
     skills: [
       "React.js",
       "Next.js",
       "TypeScript",
       "Node.js",
+      "Express.js",
       "Microservices",
       "Micro Frontends",
       "AWS",
       "REST APIs",
+      "CSS",
       "Git",
     ],
   },
   {
     title: "SDE Intern",
-    company: "CliniChat.ai",
+    company: "CliniChat AI",
+    logo: "/images/companies/clinichat.webp",
+    logoTheme: "dark",
     location: "Rome, Latium, Italy · Remote",
     period: "April 2025 - April 2026",
     description: [
@@ -47,6 +81,8 @@ export const experienceData: ExperienceItem[] = [
   {
     title: "SDE Intern",
     company: "Eloquente AI",
+    logo: "/images/companies/eloquente.webp",
+    logoTheme: "light",
     location: "Bengaluru, Karnataka, India · Remote",
     period: "February 2025 - April 2025",
     description: [
@@ -66,6 +102,8 @@ export const experienceData: ExperienceItem[] = [
   {
     title: "Full Stack Web Developer Intern",
     company: "Accura Tequipment",
+    logo: "/images/companies/accura.webp",
+    logoTheme: "light",
     location: "Bengaluru, Karnataka, India · On-site",
     period: "June 2024 - September 2024",
     description: [

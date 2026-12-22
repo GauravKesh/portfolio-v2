@@ -69,6 +69,13 @@ export function Footer() {
               <BengaluruTime />
               <span aria-hidden="true">·</span>
               <Link
+                href="/blogs"
+                className="font-mono transition-colors hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                /blogs
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
                 href="/llm.txt"
                 className="font-mono transition-colors hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >

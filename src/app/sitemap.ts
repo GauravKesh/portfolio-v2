@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...projectRoutes,
     {
+      url: `${siteConfig.url}/blogs`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${siteConfig.url}/resume`,
       lastModified: new Date(),
       changeFrequency: "monthly",

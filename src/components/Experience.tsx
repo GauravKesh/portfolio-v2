@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { experienceData } from "@/data/portfolio";
@@ -66,18 +67,47 @@ export function Experience() {
                       aria-expanded={isOpen}
                       className="flex min-h-[76px] w-full flex-col justify-between gap-3 p-6 text-left transition-colors hover:bg-raised/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:flex-row sm:items-center sm:px-7"
                     >
-                      <div>
-                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                          <h3 className="text-xl font-bold tracking-[-0.02em] text-foreground">
-                            {item.company}
-                          </h3>
-                          <span className="text-sm text-muted">
-                            {item.title}
-                          </span>
+                      <div className="flex items-center gap-3.5 sm:gap-4">
+                        {item.logo ? (
+                          <div
+                            className={cn(
+                              "flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border sm:h-12 sm:w-12",
+                              item.logoTheme === "dark" && "bg-black p-1.5",
+                              item.logoTheme === "light" && "bg-white p-1.5",
+                              (!item.logoTheme ||
+                                item.logoTheme === "neutral") &&
+                                "bg-raised p-0"
+                            )}
+                          >
+                            <div className="relative h-full w-full">
+                              <Image
+                                src={item.logo}
+                                alt={`${item.company} logo`}
+                                fill
+                                sizes="48px"
+                                className={cn(
+                                  item.logoTheme === "neutral" || !item.logoTheme
+                                    ? "object-cover"
+                                    : "object-contain"
+                                )}
+                              />
+                            </div>
+                          </div>
+                        ) : null}
+
+                        <div>
+                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                            <h3 className="text-xl font-bold tracking-[-0.02em] text-foreground">
+                              {item.company}
+                            </h3>
+                            <span className="text-sm text-muted">
+                              {item.title}
+                            </span>
+                          </div>
+                          <p className="mt-1 font-mono text-xs text-muted">
+                            {item.location}
+                          </p>
                         </div>
-                        <p className="mt-1 font-mono text-xs text-muted">
-                          {item.location}
-                        </p>
                       </div>
 
                       <div className="flex items-center gap-3 self-start sm:self-center">
@@ -119,16 +149,18 @@ export function Experience() {
                               ))}
                             </ul>
 
-                            <div className="mt-5 flex flex-wrap gap-1.5">
-                              {item.skills.map((tag) => (
-                                <span
-                                  key={tag}
-                                  className="rounded-[8px] border border-border bg-raised px-2.5 py-1 font-mono text-xs text-foreground"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
+                            {item.skills.length > 0 ? (
+                              <div className="mt-5 flex flex-wrap gap-1.5">
+                                {item.skills.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="rounded-[8px] border border-border bg-raised px-2.5 py-1 font-mono text-xs text-foreground"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
                           </div>
                         </motion.div>
                       ) : null}

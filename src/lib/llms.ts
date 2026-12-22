@@ -44,7 +44,7 @@ export function generateLlmsTxt(): string {
 
   const experienceLines = experienceData.map(
     (exp) =>
-      `- [${exp.company} — ${exp.title}](${siteConfig.url}/#experience): ${exp.period} (${exp.location}). ${exp.description.join(" ")} Stack: ${exp.skills.join(", ")}.`
+      `- [${exp.company} — ${exp.title}](${siteConfig.url}/#experience): ${exp.period} (${exp.location}). ${exp.description.join(" ")}${exp.skills.length > 0 ? ` Stack: ${exp.skills.join(", ")}.` : ""}`
   );
 
   const skillLines = skillsData.map(

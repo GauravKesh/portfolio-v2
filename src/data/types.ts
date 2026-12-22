@@ -40,6 +40,8 @@ export interface SkillCategory {
 export interface ExperienceItem {
   title: string;
   company: string;
+  logo?: string;
+  logoTheme?: "light" | "dark" | "neutral";
   location: string;
   period: string;
   description: string[];
