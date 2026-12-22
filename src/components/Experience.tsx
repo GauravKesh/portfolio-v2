@@ -3,55 +3,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { experienceData } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
-
-const ROLES = [
-  {
-    company: "Deloitte",
-    role: "Full Stack Developer Intern",
-    location: "Bengaluru",
-    period: "Jun 2026 to Aug 2026",
-    bullets: [
-      "Scalable features for an internal enterprise platform using microservices and micro-frontends.",
-      "Frontend modules integrated with backend services and deployed on AWS.",
-    ],
-    tags: ["React.js", "Next.js", "TypeScript", "Node.js", "AWS"],
-  },
-  {
-    company: "Clinichat.ai",
-    role: "SDE Intern",
-    location: "Remote (Rome, Italy)",
-    period: "Apr 2025 to Apr 2026",
-    bullets: [
-      "Healthcare SaaS with Django, Next.js, PostgreSQL.",
-      "Implemented secure REST APIs with Django REST Framework.",
-    ],
-    tags: ["Django", "Django REST Framework", "Next.js", "PostgreSQL"],
-  },
-  {
-    company: "Eloquente AI",
-    role: "SDE Intern",
-    location: "Remote",
-    period: "Feb 2025 to Apr 2025",
-    bullets: [
-      "Full-stack modules with Django, PostgreSQL, React.js.",
-      "Built responsive UI with Tailwind CSS.",
-    ],
-    tags: ["Django", "PostgreSQL", "React.js", "Tailwind CSS"],
-  },
-  {
-    company: "Accura Tequipment",
-    role: "Full Stack Web Developer Intern",
-    location: "Bengaluru",
-    period: "Jun 2024 to Sep 2024",
-    bullets: [
-      "Led backend for a custom LMS with Node.js and MongoDB.",
-      "Improved SEO by 50%.",
-    ],
-    tags: ["Node.js", "MongoDB", "Next.js", "SEO"],
-  },
-] as const;
 
 export function Experience() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -77,14 +31,14 @@ export function Experience() {
             className="absolute bottom-6 left-[9px] top-6 w-px bg-border sm:left-[11px]"
           />
 
-          {ROLES.map((item, idx) => {
+          {experienceData.map((item, idx) => {
             const isOpen = openIndex === idx;
             const isFirst = idx === 0;
 
             return (
-              <Reveal key={item.company} delay={0.04 * idx}>
+              <Reveal key={`${item.company}-${item.period}`} delay={0.04 * idx}>
                 <div className="relative">
-                  {/* Lime Timeline Dot */}
+                  {/* Accent Timeline Dot */}
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -118,7 +72,7 @@ export function Experience() {
                             {item.company}
                           </h3>
                           <span className="text-sm text-muted">
-                            {item.role}
+                            {item.title}
                           </span>
                         </div>
                         <p className="mt-1 font-mono text-xs text-muted">
@@ -154,21 +108,19 @@ export function Experience() {
                         >
                           <div className="border-t border-border px-6 pb-6 pt-5 sm:px-7">
                             <ul className="space-y-2 text-sm leading-relaxed text-muted sm:text-base">
-                              {item.bullets.map((bullet) => (
+                              {item.description.map((bullet) => (
                                 <li key={bullet} className="flex gap-3">
                                   <span
                                     aria-hidden="true"
-                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                                   />
-                                  <span className="text-foreground/90">
-                                    {bullet}
-                                  </span>
+                                  <span>{bullet}</span>
                                 </li>
                               ))}
                             </ul>
 
                             <div className="mt-5 flex flex-wrap gap-1.5">
-                              {item.tags.map((tag) => (
+                              {item.skills.map((tag) => (
                                 <span
                                   key={tag}
                                   className="rounded-[8px] border border-border bg-raised px-2.5 py-1 font-mono text-xs text-foreground"

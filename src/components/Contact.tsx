@@ -501,7 +501,7 @@ export function Contact() {
                       Book a 15-min call
                     </p>
                     <p className="font-mono text-[11px] text-muted">
-                      cal.com/gkrcoder/15min
+                      {contactData.calUrl.replace(/^https?:\/\//, "")}
                     </p>
                   </div>
                 </div>

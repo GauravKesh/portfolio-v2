@@ -3,10 +3,20 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { contactData, heroData, siteConfig } from "@/data/portfolio";
+import {
+  aboutData,
+  contactData,
+  heroData,
+  projectsData,
+  siteConfig,
+} from "@/data/portfolio";
 import { SOCIAL_ICON_MAP } from "./SocialIcons";
 
 export function Hero() {
+  const mentoredStat = aboutData.stats.find((s) =>
+    s.label.toLowerCase().includes("mentored")
+  ) ?? { value: "80+", label: "Students mentored" };
+
   return (
     <section id="home" className="px-4 pb-12 pt-24 sm:px-6 md:pb-16 md:pt-28">
       <motion.div
@@ -23,16 +33,16 @@ export function Hero() {
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-accent"
               />
-              Available for opportunities
+              {heroData.status}
             </span>
 
             <h1 className="mt-6 text-[2.35rem] font-bold leading-[1.04] tracking-[-0.03em] text-foreground sm:mt-8 sm:text-5xl lg:text-[4.25rem]">
-              Hi, I&apos;m Gaurav. I build products that{" "}
-              <span className="text-accent-text">scale.</span>
+              {heroData.greetingPrefix}{" "}
+              <span className="text-accent-text">{heroData.headlineAccent}</span>
             </h1>
 
             <p className="mt-4 text-sm text-muted sm:mt-5 sm:text-lg">
-              Full-Stack Developer · Health tech, AI and SaaS
+              {heroData.roleLine}
             </p>
           </div>
 
@@ -58,14 +68,14 @@ export function Hero() {
         <div className="bento-tile group relative col-span-2 aspect-[4/3] overflow-hidden sm:aspect-[16/10] md:col-span-6 lg:col-span-4 lg:row-span-2 lg:aspect-auto lg:min-h-[360px]">
           <Image
             src={siteConfig.avatar}
-            alt="Gaurav Kesh Roushan"
+            alt={siteConfig.name}
             fill
             priority
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
             className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
           <div className="absolute bottom-3 left-3 rounded-[12px] border border-border bg-surface/90 px-3 py-1.5 font-mono text-xs text-foreground sm:bottom-4 sm:left-4">
-            Bengaluru, India
+            {contactData.location}
           </div>
         </div>
 
@@ -84,20 +94,22 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Stat Tile: 17 Projects shipped (side-by-side 2-up on mobile!) */}
+        {/* Stat Tile: Projects shipped (dynamic count) */}
         <div className="bento-tile col-span-1 flex flex-col justify-between p-5 sm:p-6 md:col-span-3 lg:col-span-2">
           <p className="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-foreground sm:text-6xl xl:text-7xl">
-            17
+            {projectsData.length}
           </p>
           <p className="mt-4 font-mono text-xs text-muted">Projects shipped</p>
         </div>
 
-        {/* Stat Tile: 80+ Students mentored (side-by-side 2-up on mobile!) */}
+        {/* Stat Tile: Students mentored */}
         <div className="bento-tile col-span-1 flex flex-col justify-between p-5 sm:p-6 md:col-span-3 lg:col-span-2">
           <p className="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-accent-text sm:text-6xl xl:text-7xl">
-            80+
+            {mentoredStat.value}
           </p>
-          <p className="mt-4 font-mono text-xs text-muted">Students mentored</p>
+          <p className="mt-4 font-mono text-xs text-muted">
+            {mentoredStat.label}
+          </p>
         </div>
 
         {/* Latest Role Tile */}
@@ -113,10 +125,10 @@ export function Hero() {
           </div>
           <div className="mt-4">
             <p className="text-base font-semibold tracking-tight text-foreground">
-              Full Stack Intern, Deloitte
+              {heroData.latestRole.label}
             </p>
             <p className="mt-1 font-mono text-xs text-muted">
-              Jun to Aug 2026
+              {heroData.latestRole.period}
             </p>
           </div>
         </a>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp, X } from "lucide-react";
 import {
+  projectCategories,
   projectsData,
   type ProjectCategory,
   type ProjectItem,
@@ -13,14 +14,10 @@ import {
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
-const FILTER_TABS: { value: ProjectCategory | "all"; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "fullstack", label: "Fullstack" },
-  { value: "systems", label: "Systems" },
-  { value: "infra", label: "Infra" },
-  { value: "ai", label: "AI" },
-  { value: "frontend", label: "Frontend" },
-];
+const FILTER_TABS = projectCategories.filter(
+  (cat) =>
+    cat.value === "all" || projectsData.some((p) => p.category === cat.value)
+);
 
 const SHORTIFY_ID = "shortify-url-shortener";
 const ROW_2_IDS = ["project-102", "project-201"] as const;

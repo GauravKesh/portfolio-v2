@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/data/portfolio";
 
-const LEETCODE_USERNAME = "gkrcoder";
+const LEETCODE_USERNAME = siteConfig.handles.leetcode;
 const PROFILE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
 
 const QUERY = `

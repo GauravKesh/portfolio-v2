@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Code2, Disc3 } from "lucide-react";
-import { codingProfilesData } from "@/data/portfolio";
+import { codingProfilesData, siteConfig } from "@/data/portfolio";
 import { GitHubHeatmap, type GitHubProfileSummary } from "./GitHubHeatmap";
 
 interface LeetCodeState {
@@ -70,13 +70,15 @@ function SpotifyMark() {
 export function LiveConnections() {
   const [leetcode, setLeetcode] = useState<LeetCodeState>({
     live: false,
-    username: "gkrcoder",
-    url: "https://leetcode.com/u/gkrcoder/",
+    username: siteConfig.handles.leetcode,
+    url:
+      codingProfilesData.find((p) => p.name === "LeetCode")?.url ??
+      `https://leetcode.com/u/${siteConfig.handles.leetcode}/`,
   });
   const [github, setGithub] = useState<GitHubState>({
     live: false,
-    username: "gauravkesh",
-    url: "https://github.com/gauravkesh",
+    username: siteConfig.handles.github,
+    url: `https://github.com/${siteConfig.handles.github}`,
   });
   const [spotify, setSpotify] = useState<SpotifyState>({
     configured: false,
@@ -314,7 +316,9 @@ export function LiveConnections() {
               <p className="text-sm font-bold text-foreground">
                 Coding profiles
               </p>
-              <p className="font-mono text-[11px] text-muted">@gkrcoder</p>
+              <p className="font-mono text-[11px] text-muted">
+                @{siteConfig.handles.codechef}
+              </p>
             </div>
           </div>
 

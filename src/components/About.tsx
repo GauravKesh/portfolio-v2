@@ -1,33 +1,27 @@
 import { Layers, Lightbulb, Users } from "lucide-react";
+import { aboutData, projectsData, skillsData } from "@/data/portfolio";
 import { LiveConnections } from "./LiveConnections";
 import { Reveal } from "./Reveal";
 
-const PRINCIPLES = [
-  {
-    icon: Lightbulb,
-    title: "Product-first",
-    subtitle: "Build what matters",
-  },
-  {
-    icon: Layers,
-    title: "Systems",
-    subtitle: "Scalable and maintainable",
-  },
-  {
-    icon: Users,
-    title: "Community",
-    subtitle: "Mentor and teach",
-  },
-] as const;
-
-const STATS = [
-  { value: "2+", label: "Years experience", accent: true },
-  { value: "17", label: "Projects shipped", accent: false },
-  { value: "40", label: "Technologies", accent: false },
-  { value: "80+", label: "Students mentored", accent: false },
-] as const;
+const PRINCIPLE_ICONS = [Lightbulb, Layers, Users] as const;
 
 export function About() {
+  const totalTools = skillsData.reduce(
+    (sum, category) => sum + category.skills.length,
+    0
+  );
+
+  const stats = aboutData.stats.map((stat) => {
+    const labelLower = stat.label.toLowerCase();
+    if (labelLower.includes("project")) {
+      return { ...stat, value: String(projectsData.length) };
+    }
+    if (labelLower.includes("technolog")) {
+      return { ...stat, value: String(totalTools) };
+    }
+    return stat;
+  });
+
   return (
     <section id="about" className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-24">
       <div className="mx-auto max-w-[1240px] space-y-3">
@@ -37,12 +31,10 @@ export function About() {
             <div className="bento-tile flex flex-col justify-center p-6 sm:p-10 lg:col-span-7">
               <div className="space-y-4">
                 <h2 className="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-5xl">
-                  Product-first engineer.
+                  {aboutData.shortHeadline}
                 </h2>
                 <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-                  I&apos;m a full-stack developer with 2+ years of experience
-                  building modern web applications in HealthTech, EdTech and AI,
-                  from prototype to scalable production systems.
+                  {aboutData.shortBio}
                 </p>
               </div>
             </div>
@@ -51,8 +43,9 @@ export function About() {
             <div className="bento-tile flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <p className="font-mono text-xs text-muted">Principles</p>
               <div className="mt-6 space-y-3">
-                {PRINCIPLES.map((item) => {
-                  const Icon = item.icon;
+                {aboutData.principles.map((item, idx) => {
+                  const Icon =
+                    PRINCIPLE_ICONS[idx % PRINCIPLE_ICONS.length] ?? Lightbulb;
                   return (
                     <div
                       key={item.title}
@@ -65,7 +58,7 @@ export function About() {
                         <p className="text-sm font-semibold text-foreground">
                           {item.title}
                         </p>
-                        <p className="text-xs text-muted">{item.subtitle}</p>
+                        <p className="text-xs text-muted">{item.detail}</p>
                       </div>
                     </div>
                   );
@@ -78,7 +71,7 @@ export function About() {
         {/* Four Stat Tiles in a row */}
         <Reveal delay={0.05}>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-12">
-            {STATS.map((stat) => (
+            {stats.map((stat) => (
               <div
                 key={stat.label}
                 className="bento-tile flex flex-col justify-between p-5 sm:p-8 lg:col-span-3"
@@ -99,7 +92,7 @@ export function About() {
           </div>
         </Reveal>
 
-        {/* Live Connected Integrations (LeetCode, Spotify, GitHub & Profiles) */}
+        {/* Live Connected Integrations (LeetCode, Spotify, Coding Profiles & GitHub) */}
         <Reveal delay={0.08}>
           <LiveConnections />
         </Reveal>

@@ -73,7 +73,7 @@ export function Education() {
               <div>
                 <p className="font-mono text-xs text-muted">Schooling</p>
                 <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-foreground">
-                  Kendriya Vidyalaya Karwar
+                  {highSchool?.institution ?? middleSchool?.institution}
                 </h3>
               </div>
 

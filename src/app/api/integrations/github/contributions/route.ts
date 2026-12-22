@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/data/portfolio";
 
-const GITHUB_USERNAME = "gauravkesh";
+const GITHUB_USERNAME = siteConfig.handles.github;
 const PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 
 export interface ContributionDay {

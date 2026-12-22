@@ -71,8 +71,10 @@ export function FooterConnectPills() {
     };
   }, []);
 
+  const socialItem = (name: "GitHub" | "X" | "LinkedIn" | "Instagram") =>
+    contactData.socials.find((s) => s.name === name);
   const socialUrl = (name: "GitHub" | "X" | "LinkedIn" | "Instagram") =>
-    contactData.socials.find((s) => s.name === name)?.url ?? "#";
+    socialItem(name)?.url ?? "#";
 
   const githubMeta =
     githubStats.live &&
@@ -87,7 +89,7 @@ export function FooterConnectPills() {
       label: "GitHub",
       href: socialUrl("GitHub"),
       external: true,
-      handle: "github.com/gauravkesh",
+      handle: `github.com/${siteConfig.handles.github}`,
       previewImage: "/images/previews/github.jpg",
       bio: githubStats.bio || "Building something...",
       meta: githubMeta,
@@ -98,7 +100,7 @@ export function FooterConnectPills() {
       label: "X",
       href: socialUrl("X"),
       external: true,
-      handle: "@gkrcoder_",
+      handle: socialItem("X")?.handle ?? siteConfig.handles.x,
       previewImage: "/images/previews/x.jpg",
       bio: "you're looking at my profile | Builder | dmb | Building @kylix_studio",
       meta: "1,344 Following · 123 Followers",
@@ -109,7 +111,7 @@ export function FooterConnectPills() {
       label: "LinkedIn",
       href: socialUrl("LinkedIn"),
       external: true,
-      handle: "in/gkrcoder",
+      handle: socialItem("LinkedIn")?.handle ?? siteConfig.handles.linkedin,
       previewImage: "/images/previews/linkedin.jpg",
       bio: "Ex-Intern @ Deloitte | Ex-Tech Lead @ GDG on Campus PU | Ex-SDE Intern @ CliniChat AI",
       meta: "11K followers · 500+ connections",
@@ -120,7 +122,7 @@ export function FooterConnectPills() {
       label: "Instagram",
       href: socialUrl("Instagram"),
       external: true,
-      handle: "@gkrcoder_",
+      handle: socialItem("Instagram")?.handle ?? siteConfig.handles.instagram,
       bio: "Campus life, builder updates, and snapshots from Bengaluru.",
       meta: contactData.location,
       align: "center",

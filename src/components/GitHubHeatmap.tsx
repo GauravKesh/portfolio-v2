@@ -6,6 +6,7 @@ import type {
   ContributionDay,
   ContributionWeek,
 } from "@/app/api/integrations/github/contributions/route";
+import { siteConfig } from "@/data/portfolio";
 import { GitHubIcon } from "./SocialIcons";
 
 export interface GitHubProfileSummary {
@@ -175,8 +176,11 @@ export function GitHubHeatmap({ github }: { github?: GitHubProfileSummary }) {
   }, [activeDay]);
 
   const profileUrl =
-    github?.url ?? data?.url ?? "https://github.com/gauravkesh";
-  const username = github?.username ?? data?.username ?? "gauravkesh";
+    github?.url ??
+    data?.url ??
+    `https://github.com/${siteConfig.handles.github}`;
+  const username =
+    github?.username ?? data?.username ?? siteConfig.handles.github;
   const weekCount = data?.weeks?.length || 53;
 
   return (
