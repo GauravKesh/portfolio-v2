@@ -230,74 +230,60 @@ export function FooterConnectPills() {
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(
-                    "pointer-events-none absolute bottom-full z-30 mb-3 hidden rounded-[18px] border border-border bg-surface shadow-2xl md:block",
-                    pill.id === "GitHub"
-                      ? "w-[250px] p-2"
-                      : pill.previewImage || pill.id === "Resume"
-                        ? "w-[330px] p-2"
-                        : "w-[295px] p-4",
+                    "pointer-events-none absolute bottom-full z-30 mb-3 hidden w-[320px] rounded-[18px] border border-border bg-surface p-2.5 shadow-2xl md:block",
                     getAlignmentClass(pill.align)
                   )}
                 >
-                  {pill.previewImage ? (
-                    <div className="space-y-2">
-                      <div className="overflow-hidden rounded-[12px] border border-border bg-raised">
+                  <div className="space-y-2">
+                    {pill.previewImage ? (
+                      <div
+                        className={cn(
+                          "h-[184px] w-full overflow-hidden rounded-[12px] border border-border",
+                          pill.id === "GitHub" ? "bg-[#0d1117]" : "bg-raised"
+                        )}
+                      >
                         <Image
                           src={pill.previewImage}
                           alt={`${pill.label} profile preview for ${siteConfig.name}`}
-                          width={660}
-                          height={460}
-                          className="h-auto w-full object-cover"
+                          width={640}
+                          height={368}
+                          className={cn(
+                            "h-full w-full",
+                            pill.id === "GitHub"
+                              ? "object-contain"
+                              : "object-cover object-top"
+                          )}
                         />
                       </div>
-                      <div className="flex items-center justify-between gap-2 px-1.5 pb-0.5">
-                        <div className="min-w-0">
-                          <p className="truncate font-mono text-[11px] font-medium text-foreground">
-                            {pill.handle}
-                          </p>
-                          <p className="truncate font-mono text-[10px] text-muted">
-                            {pill.meta}
+                    ) : pill.id === "Mail" ? (
+                      <div className="flex h-[184px] w-full flex-col justify-between overflow-hidden rounded-[12px] border border-border bg-raised p-4">
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+                            <Mail
+                              className="h-3.5 w-3.5 text-accent-text"
+                              aria-hidden="true"
+                            />
+                            Direct email
+                          </span>
+                          <span className="rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-accent-text">
+                            Inbox
+                          </span>
+                        </div>
+
+                        <div className="rounded-[10px] border border-border bg-surface px-3.5 py-2.5">
+                          <p className="font-mono text-[10px] text-muted">To</p>
+                          <p className="mt-0.5 truncate font-mono text-sm font-semibold text-foreground">
+                            {contactData.email}
                           </p>
                         </div>
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-raised text-accent-text">
-                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                        </span>
-                      </div>
-                    </div>
-                  ) : pill.id === "Mail" ? (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-                          <Mail
-                            className="h-3.5 w-3.5 text-accent-text"
-                            aria-hidden="true"
-                          />
-                          Direct email
-                        </span>
-                        <span className="rounded-full border border-border bg-raised px-2 py-0.5 font-mono text-[10px] text-accent-text">
-                          Inbox
-                        </span>
-                      </div>
 
-                      <div className="rounded-[12px] border border-border bg-raised px-3.5 py-2.5">
-                        <p className="font-mono text-[10px] text-muted">To</p>
-                        <p className="mt-0.5 truncate font-mono text-sm font-semibold text-foreground">
-                          {contactData.email}
+                        <p className="text-xs leading-relaxed text-muted">
+                          {pill.bio}
                         </p>
                       </div>
-
-                      <div className="flex items-center justify-between text-[11px] text-muted">
-                        <span className="font-mono">Open mail client</span>
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 text-accent-text"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  ) : pill.id === "Resume" ? (
-                    <div className="space-y-2">
-                      <div className="rounded-[12px] border border-border bg-raised p-4">
-                        <div className="flex items-start justify-between gap-2 border-b border-border pb-2.5">
+                    ) : pill.id === "Resume" ? (
+                      <div className="flex h-[184px] w-full flex-col justify-between overflow-hidden rounded-[12px] border border-border bg-raised p-3.5">
+                        <div className="flex items-start justify-between gap-2 border-b border-border pb-2">
                           <div className="min-w-0">
                             <p className="truncate text-sm font-bold tracking-[-0.02em] text-foreground">
                               {siteConfig.name}
@@ -312,91 +298,85 @@ export function FooterConnectPills() {
                           />
                         </div>
 
-                        <div className="mt-2.5 space-y-2">
-                          <div>
-                            <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
-                              Experience
-                            </p>
-                            <div className="mt-1 space-y-1">
-                              {experienceData.slice(0, 2).map((exp) => (
-                                <div
-                                  key={`${exp.company}-${exp.period}`}
-                                  className="flex items-center justify-between gap-2 text-[11px]"
-                                >
-                                  <span className="truncate font-medium text-foreground">
-                                    {exp.company} · {exp.title}
-                                  </span>
-                                  <span className="shrink-0 font-mono text-[9px] text-muted">
-                                    {exp.period}
-                                  </span>
-                                </div>
-                              ))}
+                        <div className="space-y-1.5">
+                          <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
+                            Experience
+                          </p>
+                          {experienceData.slice(0, 2).map((exp) => (
+                            <div
+                              key={`${exp.company}-${exp.period}`}
+                              className="flex items-center justify-between gap-2 text-[11px]"
+                            >
+                              <span className="truncate font-medium text-foreground">
+                                {exp.company} · {exp.title}
+                              </span>
+                              <span className="shrink-0 font-mono text-[9px] text-muted">
+                                {exp.period}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {educationData[0] ? (
+                          <div className="border-t border-border pt-2">
+                            <div className="flex items-center justify-between gap-2 text-[11px]">
+                              <span className="truncate font-medium text-foreground">
+                                {educationData[0].institution}
+                              </span>
+                              {educationData[0].grade ? (
+                                <span className="shrink-0 font-mono text-[9px] text-accent-text">
+                                  {educationData[0].grade}
+                                </span>
+                              ) : null}
                             </div>
                           </div>
-
-                          {educationData[0] ? (
-                            <div className="border-t border-border pt-2">
-                              <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
-                                Education
-                              </p>
-                              <div className="mt-1 flex items-center justify-between gap-2 text-[11px]">
-                                <span className="truncate font-medium text-foreground">
-                                  {educationData[0].institution}
-                                </span>
-                                {educationData[0].grade ? (
-                                  <span className="shrink-0 font-mono text-[9px] text-accent-text">
-                                    {educationData[0].grade}
-                                  </span>
-                                ) : null}
-                              </div>
-                            </div>
-                          ) : null}
-                        </div>
+                        ) : null}
                       </div>
-
-                      <div className="flex items-center justify-between gap-2 px-1.5 pb-0.5">
-                        <div className="min-w-0">
-                          <p className="truncate font-mono text-[11px] font-medium text-foreground">
-                            /resume · Resume PDF
-                          </p>
-                          <p className="truncate font-mono text-[10px] text-muted">
-                            Click to view full document
-                          </p>
+                    ) : (
+                      <div className="flex h-[184px] w-full flex-col justify-between overflow-hidden rounded-[12px] border border-border bg-raised p-4">
+                        <div className="flex items-center gap-3">
+                          <Image
+                            src={siteConfig.avatar}
+                            alt={siteConfig.name}
+                            width={40}
+                            height={40}
+                            className="h-10 w-10 shrink-0 rounded-full border border-border object-cover object-top"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-foreground">
+                              {siteConfig.name}
+                            </p>
+                            <p className="truncate font-mono text-[11px] text-accent-text">
+                              {pill.handle}
+                            </p>
+                          </div>
                         </div>
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-raised text-accent-text">
-                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                        </span>
+
+                        <p className="text-xs leading-relaxed text-foreground/90">
+                          {pill.bio}
+                        </p>
+
+                        <p className="font-mono text-[10px] text-muted">
+                          {pill.label} · {contactData.location}
+                        </p>
                       </div>
+                    )}
+
+                    {/* Uniform Footer Bar across all hover previews */}
+                    <div className="flex items-center justify-between gap-2 px-1.5 pb-0.5">
+                      <div className="min-w-0">
+                        <p className="truncate font-mono text-[11px] font-medium text-foreground">
+                          {pill.handle}
+                        </p>
+                        <p className="truncate font-mono text-[10px] text-muted">
+                          {pill.meta}
+                        </p>
+                      </div>
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-raised text-accent-text">
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </span>
                     </div>
-                  ) : (
-                    <>
-                      <div className="flex items-center gap-3">
-                        <Image
-                          src={siteConfig.avatar}
-                          alt={siteConfig.name}
-                          width={40}
-                          height={40}
-                          className="h-10 w-10 shrink-0 rounded-full border border-border object-cover object-top"
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-foreground">
-                            {siteConfig.name}
-                          </p>
-                          <p className="truncate font-mono text-[11px] text-muted">
-                            {pill.handle}
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="mt-3 text-xs leading-relaxed text-foreground/90">
-                        {pill.bio}
-                      </p>
-
-                      <p className="mt-2.5 border-t border-border pt-2.5 font-mono text-[11px] text-muted">
-                        {pill.meta}
-                      </p>
-                    </>
-                  )}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
