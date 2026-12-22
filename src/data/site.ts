@@ -46,7 +46,7 @@ export const heroData = {
   tagline:
     "I'm a Full-stack software developer passionate about building scalable solutions in health tech, AI, and SaaS. I focus on creating robust, production-ready systems that deliver real-world impact.",
   status: "Available for opportunities",
-  quickStack: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL"],
+  quickStack: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "C++"],
   latestRole: {
     label: "Full Stack Intern, Deloitte",
     period: "Jun to Aug 2026",
