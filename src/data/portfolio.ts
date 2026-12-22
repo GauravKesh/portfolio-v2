@@ -648,10 +648,10 @@ export const educationData: EducationItem[] = [
     institution: "Presidency University Bengaluru",
     location: "Bengaluru, Karnataka, IN",
     period: "Aug 2023 - Present",
-    grade: "8.34 CGPA",
+    grade: "8.35 CGPA",
     description:
       "Completed coursework in algorithms, data structures, software engineering, artificial intelligence, machine learning, and finance.",
-    achievements: ["CGPA: 8.34", "Participated in IEEE Codethon"],
+    achievements: ["CGPA: 8.35", "Participated in IEEE Codethon"],
     keySkills: [
       "Data Structures",
       "Algorithms",
