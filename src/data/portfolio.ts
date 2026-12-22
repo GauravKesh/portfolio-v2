@@ -177,7 +177,7 @@ export const aboutData = {
 export const skillsData: SkillCategory[] = [
   {
     name: "Frontend",
-    skills: ["HTML5", "CSS3", "React", "Next.js", "Tailwind CSS"],
+    skills: ["HTML5", "CSS3", "React", "Next.js", "Tailwind CSS", "Bootstrap"],
   },
   {
     name: "Backend",
@@ -202,7 +202,16 @@ export const skillsData: SkillCategory[] = [
   },
   {
     name: "DevOps / Hosting",
-    skills: ["Vercel", "Netlify", "GitHub Actions", "Docker"],
+    skills: [
+      "Vercel",
+      "Netlify",
+      "GitHub Actions",
+      "Docker",
+      "Cloudflare",
+      "AWS",
+      "GCP",
+      "Render",
+    ],
   },
   {
     name: "Tools",

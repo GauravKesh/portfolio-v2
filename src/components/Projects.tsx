@@ -396,40 +396,28 @@ export function Projects() {
             </AnimatePresence>
 
             <Reveal delay={0.1}>
-              <div className="bento-tile flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-7">
-                <div>
-                  <h3 className="text-xl font-bold tracking-[-0.02em] text-foreground">
-                    More projects
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {showMoreProjects
-                      ? `Showing all ${moreProjects.length} additional projects.`
-                      : `${moreProjects.length} more builds across systems, infra, fullstack and frontend.`}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowMoreProjects((prev) => !prev)}
-                  aria-expanded={showMoreProjects}
-                  className={cn(
-                    "inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-[12px] px-5 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:w-auto",
-                    showMoreProjects
-                      ? "border border-border bg-raised text-foreground hover:border-border-hover"
-                      : "border border-btn-border bg-btn text-btn-ink hover:bg-btn-hover"
-                  )}
-                >
-                  <span>
-                    {showMoreProjects
-                      ? "Show less"
-                      : `More projects (${moreProjects.length})`}
-                  </span>
-                  {showMoreProjects ? (
+              <div className="flex justify-center pt-2">
+                {showMoreProjects ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreProjects(false)}
+                    aria-expanded={true}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-border bg-surface px-6 py-2.5 text-sm font-semibold text-foreground shadow-[inset_0_1px_0_0_var(--tile-highlight)] transition-colors hover:border-border-hover hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span>Show less</span>
                     <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                  ) : (
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreProjects(true)}
+                    aria-expanded={false}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-btn-border bg-btn px-6 py-2.5 text-sm font-semibold text-btn-ink transition-colors hover:bg-btn-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span>More projects ({moreProjects.length})</span>
                     <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
+                  </button>
+                )}
               </div>
             </Reveal>
           </div>

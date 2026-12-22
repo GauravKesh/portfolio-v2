@@ -16,19 +16,19 @@ const STACK_TILES = [
     icon: Code2,
     span: "lg:col-span-6",
     dotted: true,
-    tags: ["C++", "C", "JavaScript", "TypeScript", "Go", "Java", "Python", "R"],
+    tags: ["C++", "C", "JavaScript", "TypeScript", "Go", "Java", "Python"],
   },
   {
     name: "Frontend",
     icon: Layout,
     span: "lg:col-span-6",
     dotted: false,
-    tags: ["HTML5", "CSS3", "React", "Next.js", "Tailwind CSS"],
+    tags: ["HTML5", "CSS3", "React", "Next.js", "Tailwind CSS", "Bootstrap"],
   },
   {
     name: "Backend",
     icon: Server,
-    span: "lg:col-span-5",
+    span: "lg:col-span-4",
     dotted: false,
     tags: ["Node.js", "Express.js", "Django", "Flask", "REST API", "GraphQL"],
   },
@@ -37,14 +37,31 @@ const STACK_TILES = [
     icon: Database,
     span: "lg:col-span-4",
     dotted: false,
-    tags: ["PostgreSQL", "MongoDB", "MySQL", "Redis"],
+    tags: [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "Redis",
+      "Supabase",
+      "Firebase",
+      "DynamoDB",
+    ],
   },
   {
     name: "DevOps and Hosting",
     icon: Cloud,
-    span: "lg:col-span-3",
+    span: "lg:col-span-4",
     dotted: false,
-    tags: ["Vercel", "Netlify", "GitHub Actions", "Docker"],
+    tags: [
+      "Vercel",
+      "Netlify",
+      "GitHub Actions",
+      "Docker",
+      "AWS",
+      "GCP",
+      "Render",
+      "Cloudflare",
+    ],
   },
   {
     name: "Tools",
@@ -62,6 +79,8 @@ const STACK_TILES = [
       "CLion",
       "IntelliJ IDEA",
       "PyCharm",
+      "Android Studio",
+      "VS Code",
     ],
   },
   {
@@ -69,16 +88,23 @@ const STACK_TILES = [
     icon: Sparkles,
     span: "lg:col-span-4",
     dotted: false,
-    tags: ["SEO", "Performance Optimization"],
+    tags: [
+      "SEO",
+      "Performance Optimization",
+      "Agile Methodologies",
+      "Problem Solving",
+      "Adaptability",
+      "Prompt Engineering",
+    ],
   },
 ] as const;
 
 export function Skills() {
   return (
-    <section id="stack" className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-24">
+    <section id="stack" className="scroll-mt-24 px-4 py-10 sm:px-6 md:py-16">
       <div className="mx-auto max-w-[1240px]">
         <Reveal>
-          <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end">
+          <div className="mb-5 flex flex-col justify-between gap-2 sm:mb-6 sm:flex-row sm:items-end">
             <h2 className="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
               Tools I build with
             </h2>
@@ -96,27 +122,27 @@ export function Skills() {
                 <div
                   key={tile.name}
                   className={cn(
-                    "bento-tile flex flex-col justify-between p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-hover sm:p-7",
-                    tile.dotted && "bento-dots min-h-[160px] lg:min-h-[220px]",
-                    tile.span
+                    "bento-tile flex flex-col p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-hover",
+                    tile.dotted && "bento-dots",
+                    tile.span,
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-border bg-raised text-accent-text">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-border bg-raised text-accent-text">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <h3 className="text-lg font-bold tracking-[-0.02em] text-foreground">
+                      <h3 className="truncate text-base font-bold tracking-[-0.02em] text-foreground sm:text-lg">
                         {tile.name}
                       </h3>
                     </div>
 
-                    <span className="rounded-[8px] border border-border bg-raised px-2 py-0.5 font-mono text-xs text-muted">
+                    <span className="shrink-0 rounded-[8px] border border-border bg-raised px-2 py-0.5 font-mono text-xs text-muted">
                       {tile.tags.length}
                     </span>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap gap-1.5">
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {tile.tags.map((tag) => (
                       <span
                         key={tag}
