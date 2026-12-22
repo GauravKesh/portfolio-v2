@@ -236,23 +236,13 @@ export function FooterConnectPills() {
                 >
                   <div className="space-y-2">
                     {pill.previewImage ? (
-                      <div
-                        className={cn(
-                          "h-[184px] w-full overflow-hidden rounded-[12px] border border-border",
-                          pill.id === "GitHub" ? "bg-[#0d1117]" : "bg-raised"
-                        )}
-                      >
+                      <div className="relative h-[184px] w-full overflow-hidden rounded-[12px] border border-border bg-raised">
                         <Image
                           src={pill.previewImage}
                           alt={`${pill.label} profile preview for ${siteConfig.name}`}
-                          width={640}
-                          height={368}
-                          className={cn(
-                            "h-full w-full",
-                            pill.id === "GitHub"
-                              ? "object-contain"
-                              : "object-cover object-top"
-                          )}
+                          fill
+                          sizes="320px"
+                          className="object-fill"
                         />
                       </div>
                     ) : pill.id === "Mail" ? (
