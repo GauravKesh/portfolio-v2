@@ -4,6 +4,7 @@ import { ArrowUp } from "lucide-react";
 import { heroData, siteConfig } from "@/data/portfolio";
 import { BengaluruTime } from "./BengaluruTime";
 import { FooterConnectPills } from "./FooterConnectPills";
+import { ThemeToggle } from "./ThemeToggle";
 import { VisitorCounter } from "./VisitorCounter";
 
 export function Footer() {
@@ -77,6 +78,9 @@ export function Footer() {
 
             <div className="flex items-center gap-3">
               <VisitorCounter />
+              <div className="hidden md:inline-flex">
+                <ThemeToggle />
+              </div>
               <Link
                 href="/#home"
                 aria-label="Back to top"

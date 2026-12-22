@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
@@ -129,26 +129,20 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right Island: Theme Toggle + Accent Contact CTA */}
-          <div className="pointer-events-auto flex shrink-0 items-center gap-2 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur-md">
-            <ThemeToggle />
-            <Link
-              href="/#contact"
-              className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <span>Contact</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
+          {/* Right Island: Accent Contact CTA */}
+          <Link
+            href="/#contact"
+            className="pointer-events-auto inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-lg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Contact
+          </Link>
         </nav>
 
         {/* Mobile Disconnected Floating Islands */}
         <div className="relative z-40 flex w-full items-center justify-between gap-2 md:hidden">
           <Link
             href="/#home"
+            onClick={() => setMobileOpen(false)}
             aria-label={`${siteConfig.name} home`}
             className="pointer-events-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface/95 p-0.5 shadow-lg backdrop-blur-md transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
@@ -222,10 +216,9 @@ export function Navbar() {
                 <Link
                   href="/#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <span>Contact</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  Contact
                 </Link>
               </div>
             </motion.nav>
