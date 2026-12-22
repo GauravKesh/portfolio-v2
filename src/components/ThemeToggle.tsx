@@ -5,9 +5,7 @@ import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 
-import { cn } from "@/lib/utils";
-
-export function ThemeToggle({ darkSurface = false }: { darkSurface?: boolean }) {
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -27,20 +25,12 @@ export function ThemeToggle({ darkSurface = false }: { darkSurface?: boolean }) 
           : "Toggle theme"
       }
       aria-pressed={isLight}
-      className={cn(
-        "relative inline-flex h-[38px] w-[66px] shrink-0 items-center rounded-full border p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
-        darkSurface
-          ? "border-[#26262b] bg-[#18181b] hover:border-[#3a3a42] focus-visible:ring-offset-[#111113]"
-          : "border-border bg-raised hover:border-border-hover focus-visible:ring-offset-surface"
-      )}
+      className="relative inline-flex h-[38px] w-[66px] shrink-0 items-center rounded-full border border-border bg-raised p-1 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
     >
       {/* Background icon hints */}
       <span
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none flex w-full items-center justify-between px-1.5",
-          darkSurface ? "text-[#9a9aa3]" : "text-muted"
-        )}
+        className="pointer-events-none flex w-full items-center justify-between px-1.5 text-muted"
       >
         <Moon className="h-3.5 w-3.5" />
         <Sun className="h-3.5 w-3.5" />
@@ -51,12 +41,7 @@ export function ThemeToggle({ darkSurface = false }: { darkSurface?: boolean }) 
         aria-hidden="true"
         animate={{ x: isLight ? 28 : 0 }}
         transition={{ type: "spring", stiffness: 460, damping: 30 }}
-        className={cn(
-          "absolute left-1 flex h-[28px] w-[28px] items-center justify-center rounded-full border",
-          darkSurface
-            ? "border-[#3d3d47] bg-[#27272e] text-[#f5f5f7]"
-            : "border-btn-border bg-btn text-btn-ink"
-        )}
+        className="absolute left-1 flex h-[28px] w-[28px] items-center justify-center rounded-full border border-btn-border bg-btn text-btn-ink"
       >
         <AnimatePresence mode="wait" initial={false}>
           {isLight ? (

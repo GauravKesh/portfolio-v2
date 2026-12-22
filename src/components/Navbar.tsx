@@ -44,7 +44,7 @@ export function Navbar() {
     }
 
     const sections = OBSERVED_SECTION_IDS.map((id) =>
-      document.getElementById(id)
+      document.getElementById(id),
     ).filter((el): el is HTMLElement => Boolean(el));
 
     if (sections.length === 0) return;
@@ -61,7 +61,7 @@ export function Navbar() {
       {
         rootMargin: "-25% 0px -60% 0px",
         threshold: [0.05, 0.2],
-      }
+      },
     );
 
     sections.forEach((s) => observer.observe(s));
@@ -73,35 +73,43 @@ export function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [mobileOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
       <div className="mx-auto max-w-[1240px]">
-        {/* Desktop Full-Width Black Pill Bar */}
+        {/* Desktop Disconnected Floating Islands */}
         <nav
           aria-label="Primary navigation"
-          className="hidden w-full items-center justify-between gap-3 rounded-full bg-[#111113]/95 px-2.5 py-2 backdrop-blur-md md:flex"
+          className="hidden w-full items-center justify-between gap-4 md:flex"
         >
-          {/* Left: Mine Avatar Logo only */}
+          {/* Left Island: Mine Avatar Logo */}
           <Link
             href="/#home"
             aria-label={`${siteConfig.name} home`}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#26262b] bg-[#18181b] p-0.5 transition-colors hover:border-[#3a3a42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="pointer-events-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface/95 p-0.5 shadow-lg backdrop-blur-md transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Image
               src={siteConfig.avatar}
               alt={siteConfig.name}
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               className="h-full w-full rounded-full object-cover object-top"
             />
           </Link>
 
-          {/* Center: Nested Nav Links Pill */}
-          <div className="flex items-center gap-0.5 rounded-full border border-[#26262b] bg-[#18181b] p-1">
+          {/* Center Island: Nested Nav Links Pill */}
+          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur-md">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -111,8 +119,8 @@ export function Navbar() {
                   className={cn(
                     "inline-flex min-h-[36px] items-center rounded-full px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:px-4",
                     isActive
-                      ? "bg-[#27272e] text-[#f5f5f7]"
-                      : "text-[#9a9aa3] hover:text-[#f5f5f7]"
+                      ? "bg-raised text-foreground"
+                      : "text-muted hover:text-foreground"
                   )}
                 >
                   {item.label}
@@ -121,12 +129,12 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right: Theme Toggle + Emerald Contact CTA */}
-          <div className="flex shrink-0 items-center gap-2">
-            <ThemeToggle darkSurface />
+          {/* Right Island: Theme Toggle + Accent Contact CTA */}
+          <div className="pointer-events-auto flex shrink-0 items-center gap-2 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur-md">
+            <ThemeToggle />
             <Link
               href="/#contact"
-              className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#10b981] px-4 text-sm font-semibold text-[#04170f] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34d399]"
+              className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Contact</span>
               <ArrowUpRight
@@ -137,46 +145,36 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile Floating Black Pill Bar */}
-        <div className="flex w-full items-center justify-between gap-2 rounded-full bg-[#111113]/95 p-1.5 backdrop-blur-md md:hidden">
+        {/* Mobile Disconnected Floating Islands */}
+        <div className="relative z-40 flex w-full items-center justify-between gap-2 md:hidden">
           <Link
             href="/#home"
             aria-label={`${siteConfig.name} home`}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#26262b] bg-[#18181b] p-0.5 transition-colors hover:border-[#3a3a42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="pointer-events-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface/95 p-0.5 shadow-lg backdrop-blur-md transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Image
               src={siteConfig.avatar}
               alt={siteConfig.name}
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               className="h-full w-full rounded-full object-cover object-top"
             />
           </Link>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <ThemeToggle darkSurface />
-            <Link
-              href="/#contact"
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-full bg-[#10b981] px-3.5 text-xs font-semibold text-[#04170f] transition-opacity hover:opacity-90"
-            >
-              <span>Contact</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-bento-nav"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#26262b] bg-[#18181b] text-[#f5f5f7]"
-            >
-              {mobileOpen ? (
-                <X className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Menu className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-bento-nav"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="pointer-events-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface/95 text-foreground shadow-lg backdrop-blur-md transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
@@ -188,7 +186,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-[76px] z-30 bg-black/60 md:hidden"
+              className="pointer-events-auto fixed inset-0 z-30 touch-none bg-black/60 backdrop-blur-[2px] md:hidden"
             />
             <motion.nav
               id="mobile-bento-nav"
@@ -197,29 +195,39 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="relative z-40 mx-auto mt-2 flex max-w-[1240px] flex-col gap-1 rounded-[24px] border border-[#26262b] bg-[#111113] p-3 md:hidden"
+              className="pointer-events-auto relative z-40 mx-auto mt-2 flex max-w-[1240px] flex-col gap-1 rounded-[24px] border border-border bg-surface p-3 shadow-xl md:hidden"
             >
-              {[...NAV_ITEMS, { id: "contact", label: "Contact" }].map(
-                (item) => {
-                  const isActive = activeId === item.id;
-                  return (
-                    <Link
-                      key={item.id}
-                      href={`/#${item.id}`}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        "flex min-h-[48px] items-center justify-between rounded-[12px] px-4 text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-[#27272e] text-[#34d399]"
-                          : "text-[#f5f5f7] hover:bg-[#18181b]"
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs text-[#9a9aa3]">↗</span>
-                    </Link>
-                  );
-                }
-              )}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <Link
+                    key={item.id}
+                    href={`/#${item.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex min-h-[48px] items-center rounded-[12px] px-4 text-sm font-medium transition-colors",
+                      isActive
+                        ? "bg-raised text-accent-text"
+                        : "text-foreground hover:bg-raised"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+
+              <div className="mt-2 flex items-center justify-between gap-3 border-t border-border px-2 pt-3">
+                <ThemeToggle />
+
+                <Link
+                  href="/#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>Contact</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </motion.nav>
           </>
         ) : null}
