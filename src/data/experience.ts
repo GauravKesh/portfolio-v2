@@ -30,14 +30,15 @@ export const experienceData: ExperienceItem[] = [
   {
     title: "Full Stack Developer Intern",
     company: "Deloitte",
-    logo: "/images/companies/deloitte.webp",
+    logo: "/images/companies/deloitte-icon.webp",
     logoTheme: "dark",
     location: "Bengaluru, Karnataka, India",
     period: "June 2026 - August 2026",
     description: [
-      "Contributed as a Full Stack Developer to Infineti, Deloitte's enterprise Procure-to-Pay (P2P) platform built on microservices and micro-frontend architectures.",
+      "Contributed as a Full Stack Developer to Infineti (microservices & micro-frontend architecture), working primarily on the Month-End Close (MEC) module alongside contributions to Procure-to-Pay (P2P) workflows.",
+      "Built configurable Month-End Close (MEC) module settings with future-date scheduling logic handling weekdays, start-of-month rules, and prepone/postpone adjustments.",
       "Developed and integrated frontend modules and RESTful APIs across application services using React.js, Node.js, Express.js, and CSS.",
-      "Collaborated with teammates to design an invoice ingestion tracking service monitoring incoming invoices (including Wirefield feeds).",
+      "Collaborated with teammates on P2P workflows and designed an invoice ingestion tracking service monitoring incoming invoices.",
       "Partnered cross-functionally with Product Management, Design, QA, and engineering teams to deliver, test, and debug production features.",
       "Worked with AWS across the full deployment lifecycle from local development through dev, QA, UAT, and production.",
     ],
@@ -58,8 +59,8 @@ export const experienceData: ExperienceItem[] = [
   {
     title: "SDE Intern",
     company: "CliniChat AI",
-    logo: "/images/companies/clinichat.webp",
-    logoTheme: "dark",
+    logo: "/images/companies/clinichat-icon.webp",
+    logoTheme: "light",
     location: "Rome, Latium, Italy · Remote",
     period: "April 2025 - April 2026",
     description: [
