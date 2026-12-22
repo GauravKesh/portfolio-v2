@@ -164,31 +164,31 @@ export function Contact() {
       <div className="mx-auto max-w-[1240px] space-y-3">
         {/* Top Banner Tile (12 cols) */}
         <Reveal>
-          <div className="bento-tile bento-dots flex flex-col justify-between gap-6 p-6 sm:p-10 lg:flex-row lg:items-center">
-            <div className="max-w-xl space-y-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-raised px-3 py-1 font-mono text-[11px] text-foreground">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                Available for freelance &amp; full-time roles
+          <div className="bento-tile bento-dots flex flex-col items-center gap-5 p-6 text-center sm:p-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-raised px-3 py-1 font-mono text-[11px] text-foreground">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
+              Available for freelance &amp; full-time roles
+            </span>
 
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
+            <div className="space-y-2.5">
+              <h2 className="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl lg:whitespace-nowrap lg:text-5xl">
                 Let&apos;s build something together.
               </h2>
 
-              <p className="text-sm text-muted sm:text-base">
-                Skip the back-and-forth — book a quick 15-minute call directly on
-                my calendar, or write a message below.
+              <p className="mx-auto max-w-2xl text-sm text-muted sm:text-base">
+                Book a quick 15-minute call directly on my calendar, or write a
+                message below.
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-start lg:items-end">
+            <div className="flex flex-col items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={openCalModal}
-                className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] bg-accent px-7 py-3.5 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[14px] bg-accent px-7 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <Calendar className="h-4 w-4" aria-hidden="true" />
                 <span>Schedule a call</span>
@@ -197,7 +197,7 @@ export function Contact() {
                   aria-hidden="true"
                 />
               </button>
-              <span className="text-center font-mono text-[11px] text-muted sm:text-left lg:text-right">
+              <span className="font-mono text-[11px] text-muted">
                 15-min intro · Instant Cal.com booking
               </span>
             </div>

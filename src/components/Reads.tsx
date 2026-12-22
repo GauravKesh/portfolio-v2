@@ -119,6 +119,15 @@ export function Reads() {
                   >
                     <div className="min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
+                        {item.current ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-raised px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+                            <span
+                              aria-hidden="true"
+                              className="h-1.5 w-1.5 rounded-full bg-accent"
+                            />
+                            Current read
+                          </span>
+                        ) : null}
                         <span className="rounded-[6px] border border-border bg-raised px-2 py-0.5 font-mono text-[11px] text-accent-text">
                           {item.topic}
                         </span>
