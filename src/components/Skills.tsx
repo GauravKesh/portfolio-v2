@@ -29,7 +29,7 @@ export function Skills() {
   );
 
   return (
-    <section id="stack" className="scroll-mt-24 px-4 py-10 sm:px-6 md:py-16">
+    <section id="stack" className="scroll-mt-6 px-4 py-10 sm:px-6 md:py-16">
       <div className="mx-auto max-w-[1240px]">
         <Reveal>
           <div className="mb-5 flex flex-col justify-between gap-2 sm:mb-6 sm:flex-row sm:items-end">

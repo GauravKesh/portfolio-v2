@@ -159,7 +159,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 px-4 pb-3 pt-12 sm:px-6 md:pt-24"
+      className="scroll-mt-6 px-4 pb-3 pt-10 sm:px-6 md:pt-16"
     >
       <div className="mx-auto max-w-[1240px] space-y-3">
         {/* Top Banner Tile (12 cols) */}

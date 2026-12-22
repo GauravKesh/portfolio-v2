@@ -8,7 +8,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-24"
+      className="scroll-mt-6 px-4 py-10 sm:px-6 md:py-16"
     >
       <div className="mx-auto max-w-[1240px]">
         <Reveal>

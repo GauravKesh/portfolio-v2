@@ -6,7 +6,7 @@ export const skillsData: SkillCategory[] = [
     icon: "languages",
     span: "lg:col-span-6",
     dotted: true,
-    skills: ["C++", "C", "JavaScript", "TypeScript", "Go", "Java", "Python", "R"],
+    skills: ["C++", "C", "JavaScript", "TypeScript", "Go", "Java", "Python"],
   },
   {
     name: "Frontend",

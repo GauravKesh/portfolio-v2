@@ -68,7 +68,7 @@ export function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-24">
+    <section id="projects" className="scroll-mt-6 px-4 py-10 sm:px-6 md:py-16">
       <div className="mx-auto max-w-[1240px]">
         <Reveal>
           <div className="mb-6 flex flex-col justify-between gap-5 sm:mb-8 lg:flex-row lg:items-end">
