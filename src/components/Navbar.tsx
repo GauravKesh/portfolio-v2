@@ -36,7 +36,7 @@ export function Navbar() {
     }
 
     const sections = NAV_ITEMS.map((item) =>
-      document.getElementById(item.id)
+      document.getElementById(item.id),
     ).filter((el): el is HTMLElement => Boolean(el));
 
     if (sections.length === 0) return;
@@ -53,7 +53,7 @@ export function Navbar() {
       {
         rootMargin: "-25% 0px -60% 0px",
         threshold: [0.05, 0.2],
-      }
+      },
     );
 
     sections.forEach((s) => observer.observe(s));
@@ -80,7 +80,7 @@ export function Navbar() {
           <Link
             href="/#home"
             aria-label={`${siteConfig.name} home`}
-            className="mr-1 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-border bg-raised pl-1 pr-3 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mr-1 inline-flex min-h-[38px] items-center  rounded-full border border-border bg-raised p-1 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Image
               src={siteConfig.avatar}
@@ -89,9 +89,9 @@ export function Navbar() {
               height={28}
               className="h-7 w-7 rounded-full object-cover object-top"
             />
-            <span className="font-mono text-xs font-semibold tracking-wider text-foreground">
+            {/* <span className="font-mono text-xs font-semibold tracking-wider text-foreground">
               {siteConfig.shortName}
-            </span>
+            </span> */}
           </Link>
 
           {NAV_ITEMS.map((item) => {
@@ -104,7 +104,7 @@ export function Navbar() {
                   "inline-flex min-h-[38px] items-center rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:px-4",
                   isActive
                     ? "bg-raised text-foreground"
-                    : "text-muted hover:text-foreground"
+                    : "text-muted hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -186,7 +186,7 @@ export function Navbar() {
                       "flex min-h-[48px] items-center justify-between rounded-[12px] px-4 text-sm font-medium transition-colors",
                       isActive
                         ? "bg-raised text-accent-text"
-                        : "text-foreground hover:bg-raised"
+                        : "text-foreground hover:bg-raised",
                     )}
                   >
                     <span>{item.label}</span>
