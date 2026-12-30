@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+// import { useEffect, useState } from "react";
+// import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, FileText, Mail, Paperclip } from "lucide-react";
+// import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+// import { ArrowUpRight, FileText, Mail, Paperclip } from "lucide-react";
+import { Mail, Paperclip } from "lucide-react";
 import {
   contactData,
-  educationData,
-  experienceData,
-  siteConfig,
+  // educationData,
+  // experienceData,
+  // siteConfig,
 } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import {
@@ -27,13 +28,13 @@ type PillId =
   | "Mail"
   | "Resume";
 
-interface GitHubStats {
-  live: boolean;
-  followers?: number;
-  following?: number;
-  publicRepos?: number;
-  bio?: string | null;
-}
+// interface GitHubStats {
+//   live: boolean;
+//   followers?: number;
+//   following?: number;
+//   publicRepos?: number;
+//   bio?: string | null;
+// }
 
 interface PillItem {
   id: PillId;
@@ -41,47 +42,47 @@ interface PillItem {
   href: string;
   external?: boolean;
   internal?: boolean;
-  handle: string;
-  previewImage?: string;
-  bio: string;
-  meta: string;
-  align?: "left" | "center" | "right";
+  // handle: string;
+  // previewImage?: string;
+  // bio: string;
+  // meta: string;
+  // align?: "left" | "center" | "right";
 }
 
 export function FooterConnectPills() {
-  const [hovered, setHovered] = useState<PillId | null>(null);
-  const [githubStats, setGithubStats] = useState<GitHubStats>({ live: false });
-  const reduceMotion = useReducedMotion();
+  // const [hovered, setHovered] = useState<PillId | null>(null);
+  // const [githubStats, setGithubStats] = useState<GitHubStats>({ live: false });
+  // const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    let active = true;
-    fetch("/api/integrations/github")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: GitHubStats | null) => {
-        if (active && data?.live) {
-          setGithubStats(data);
-        }
-      })
-      .catch(() => {
-        // Fallback metadata already shown cleanly
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  // useEffect(() => {
+  //   let active = true;
+  //   fetch("/api/integrations/github")
+  //     .then((res) => (res.ok ? res.json() : null))
+  //     .then((data: GitHubStats | null) => {
+  //       if (active && data?.live) {
+  //         setGithubStats(data);
+  //       }
+  //     })
+  //     .catch(() => {
+  //       // Fallback metadata already shown cleanly
+  //     });
+  //
+  //   return () => {
+  //     active = false;
+  //   };
+  // }, []);
 
   const socialItem = (name: "GitHub" | "X" | "LinkedIn" | "Instagram") =>
     contactData.socials.find((s) => s.name === name);
   const socialUrl = (name: "GitHub" | "X" | "LinkedIn" | "Instagram") =>
     socialItem(name)?.url ?? "#";
 
-  const githubMeta =
-    githubStats.live &&
-    typeof githubStats.followers === "number" &&
-    typeof githubStats.following === "number"
-      ? `${githubStats.followers} followers · ${githubStats.following.toLocaleString()} following`
-      : "408 followers · 1.4k following";
+  // const githubMeta =
+  //   githubStats.live &&
+  //   typeof githubStats.followers === "number" &&
+  //   typeof githubStats.following === "number"
+  //     ? `${githubStats.followers} followers · ${githubStats.following.toLocaleString()} following`
+  //     : "408 followers · 1.4k following";
 
   const pills: PillItem[] = [
     {
@@ -89,62 +90,62 @@ export function FooterConnectPills() {
       label: "GitHub",
       href: socialUrl("GitHub"),
       external: true,
-      handle: `github.com/${siteConfig.handles.github}`,
-      previewImage: "/images/previews/github.jpg",
-      bio: githubStats.bio || "Building something...",
-      meta: githubMeta,
-      align: "left",
+      // handle: `github.com/${siteConfig.handles.github}`,
+      // previewImage: "/images/previews/github.jpg",
+      // bio: githubStats.bio || "Building something...",
+      // meta: githubMeta,
+      // align: "left",
     },
     {
       id: "X",
       label: "X",
       href: socialUrl("X"),
       external: true,
-      handle: socialItem("X")?.handle ?? siteConfig.handles.x,
-      previewImage: "/images/previews/x.jpg",
-      bio: "you're looking at my profile | Builder | dmb | Building @kylix_studio",
-      meta: "1,344 Following · 123 Followers",
-      align: "center",
+      // handle: socialItem("X")?.handle ?? siteConfig.handles.x,
+      // previewImage: "/images/previews/x.jpg",
+      // bio: "you're looking at my profile | Builder | dmb | Building @kylix_studio",
+      // meta: "1,344 Following · 123 Followers",
+      // align: "center",
     },
     {
       id: "LinkedIn",
       label: "LinkedIn",
       href: socialUrl("LinkedIn"),
       external: true,
-      handle: socialItem("LinkedIn")?.handle ?? siteConfig.handles.linkedin,
-      previewImage: "/images/previews/linkedin.jpg",
-      bio: "Ex-Intern @ Deloitte | Ex-Tech Lead @ GDG on Campus PU | Ex-SDE Intern @ CliniChat AI",
-      meta: "11K followers · 500+ connections",
-      align: "center",
+      // handle: socialItem("LinkedIn")?.handle ?? siteConfig.handles.linkedin,
+      // previewImage: "/images/previews/linkedin.jpg",
+      // bio: "Ex-Intern @ Deloitte | Ex-Tech Lead @ GDG on Campus PU | Ex-SDE Intern @ CliniChat AI",
+      // meta: "11K followers · 500+ connections",
+      // align: "center",
     },
     {
       id: "Instagram",
       label: "Instagram",
       href: socialUrl("Instagram"),
       external: true,
-      handle: socialItem("Instagram")?.handle ?? siteConfig.handles.instagram,
-      bio: "Campus life, builder updates, and snapshots from Bengaluru.",
-      meta: contactData.location,
-      align: "center",
+      // handle: socialItem("Instagram")?.handle ?? siteConfig.handles.instagram,
+      // bio: "Campus life, builder updates, and snapshots from Bengaluru.",
+      // meta: contactData.location,
+      // align: "center",
     },
     {
       id: "Mail",
       label: "Mail",
       href: `mailto:${contactData.email}`,
-      handle: contactData.email,
-      bio: "Available for freelance builds, consulting, and full-time software engineering roles.",
-      meta: "Direct email · Replies within 24h",
-      align: "right",
+      // handle: contactData.email,
+      // bio: "Available for freelance builds, consulting, and full-time software engineering roles.",
+      // meta: "Direct email · Replies within 24h",
+      // align: "right",
     },
     {
       id: "Resume",
       label: "Resume",
       href: "/resume",
       internal: true,
-      handle: "/resume · Embedded PDF",
-      bio: "Inspect experience, technical stack, education, and shipped projects in one view.",
-      meta: "Interactive viewer + download",
-      align: "right",
+      // handle: "/resume · Embedded PDF",
+      // bio: "Inspect experience, technical stack, education, and shipped projects in one view.",
+      // meta: "Interactive viewer + download",
+      // align: "right",
     },
   ];
 
@@ -167,24 +168,24 @@ export function FooterConnectPills() {
     }
   };
 
-  const getAlignmentClass = (align: PillItem["align"]) => {
-    switch (align) {
-      case "right":
-        return "right-0";
-      case "center":
-        return "left-1/2 -translate-x-1/2";
-      default:
-        return "left-0";
-    }
-  };
+  // const getAlignmentClass = (align: PillItem["align"]) => {
+  //   switch (align) {
+  //     case "right":
+  //       return "right-0";
+  //     case "center":
+  //       return "left-1/2 -translate-x-1/2";
+  //     default:
+  //       return "left-0";
+  //   }
+  // };
 
   return (
     <div
       className="flex flex-wrap items-center gap-2 lg:justify-end"
-      onMouseLeave={() => setHovered(null)}
+      // onMouseLeave={() => setHovered(null)}
     >
       {pills.map((pill) => {
-        const isActive = hovered === pill.id;
+        // const isActive = hovered === pill.id;
         const iconOnly = pill.id === "X";
         const pillClasses = cn(
           "group inline-flex min-h-[42px] items-center justify-center rounded-[14px] border border-border bg-raised py-2 text-sm font-medium text-foreground transition-all duration-150 hover:-translate-y-0.5 hover:border-border-hover hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
@@ -195,9 +196,9 @@ export function FooterConnectPills() {
           <div
             key={pill.id}
             className="relative"
-            onMouseEnter={() => setHovered(pill.id)}
-            onFocus={() => setHovered(pill.id)}
-            onBlur={() => setHovered((prev) => (prev === pill.id ? null : prev))}
+            // onMouseEnter={() => setHovered(pill.id)}
+            // onFocus={() => setHovered(pill.id)}
+            // onBlur={() => setHovered((prev) => (prev === pill.id ? null : prev))}
           >
             {pill.internal ? (
               <Link
@@ -221,6 +222,7 @@ export function FooterConnectPills() {
               </a>
             )}
 
+            {/* Hover preview cards disabled
             <AnimatePresence>
               {isActive && (
                 <motion.div
@@ -352,7 +354,6 @@ export function FooterConnectPills() {
                       </div>
                     )}
 
-                    {/* Uniform Footer Bar across all hover previews */}
                     <div className="flex items-center justify-between gap-2 px-1.5 pb-0.5">
                       <div className="min-w-0">
                         <p className="truncate font-mono text-[11px] font-medium text-foreground">
@@ -370,6 +371,7 @@ export function FooterConnectPills() {
                 </motion.div>
               )}
             </AnimatePresence>
+            */}
           </div>
         );
       })}

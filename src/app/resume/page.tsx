@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ResumeViewer } from "@/components/ResumeViewer";
 import { siteConfig } from "@/data/portfolio";
+import { getResumeConfig } from "@/lib/resume";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `Resume | ${siteConfig.name}`,
@@ -24,10 +27,7 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
-  return (
-    <ResumeViewer
-      previewUrl={siteConfig.resume.previewUrl}
-      downloadUrl={siteConfig.resume.downloadUrl}
-    />
-  );
+  const { previewUrl, downloadUrl } = getResumeConfig();
+
+  return <ResumeViewer previewUrl={previewUrl} downloadUrl={downloadUrl} />;
 }

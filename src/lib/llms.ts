@@ -10,6 +10,7 @@ import {
   siteConfig,
   skillsData,
 } from "@/data/portfolio";
+import { getResumeConfig } from "@/lib/resume";
 
 const PRIMARY_PROJECT_IDS = [
   "shortify-url-shortener",
@@ -67,11 +68,13 @@ export function generateLlmsTxt(): string {
     }),
   ];
 
+  const { downloadUrl } = getResumeConfig();
+
   const socialLines = [
     `- [Email](mailto:${contactData.email}): ${contactData.email} (primary inquiry channel; phone available on request).`,
     `- [Schedule a 15-min Call](${contactData.calUrl}): Book an intro or project discovery call via Cal.com.`,
     `- [Resume Page](${siteConfig.url}/resume): Embedded PDF resume viewer.`,
-    `- [Resume Download](${siteConfig.resume.downloadUrl}): Direct PDF resume download.`,
+    `- [Resume Download](${downloadUrl}): Direct PDF resume download.`,
     ...contactData.socials.map(
       (s) => `- [${s.name}](${s.url}): ${s.handle}`
     ),
